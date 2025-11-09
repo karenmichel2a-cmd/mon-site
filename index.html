@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitation Anniversaire - Jérémy & Karen</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Pacifico&family=Bungee+Shade&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, #FF1493 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, #FFD700 0%, transparent 40%),
+                radial-gradient(circle at 60% 70%, #00CED1 0%, transparent 40%),
+                radial-gradient(circle at 30% 80%, #FF69B4 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, #9B30FF 0%, #4169E1 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            overflow-x: hidden;
+        }
+        
+        .invitation {
+            width: 100%;
+            max-width: 500px;
+            background: linear-gradient(135deg, 
+                rgba(255,20,147,0.3) 0%, 
+                rgba(255,215,0,0.3) 25%, 
+                rgba(0,206,209,0.3) 50%, 
+                rgba(255,105,180,0.3) 75%, 
+                rgba(155,48,255,0.3) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 20px;
+            box-shadow: 0 0 60px rgba(255,215,0,0.6), inset 0 0 30px rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+            border: 5px solid rgba(255,215,0,0.5);
+        }
+        
+        .flower-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.15;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(circle at 15% 20%, #FF1493 5%, transparent 5%),
+                radial-gradient(circle at 85% 15%, #FFD700 7%, transparent 7%),
+                radial-gradient(circle at 25% 60%, #00CED1 6%, transparent 6%),
+                radial-gradient(circle at 75% 70%, #FF69B4 8%, transparent 8%),
+                radial-gradient(circle at 50% 40%, #9B30FF 5%, transparent 5%),
+                radial-gradient(circle at 10% 85%, #FFD700 6%, transparent 6%),
+                radial-gradient(circle at 90% 85%, #FF1493 7%, transparent 7%);
+        }
+        
+        .floating-symbols {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .symbol {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.3;
+            animation: float 12s ease-in-out infinite;
+        }
+        
+        .symbol:nth-child(1) { left: 5%; top: 10%; animation-delay: 0s; }
+        .symbol:nth-child(2) { left: 85%; top: 12%; animation-delay: 2s; }
+        .symbol:nth-child(3) { left: 10%; top: 75%; animation-delay: 4s; }
+        .symbol:nth-child(4) { left: 90%; top: 80%; animation-delay: 1s; }
+        .symbol:nth-child(5) { left: 45%; top: 25%; animation-delay: 3s; }
+        .symbol:nth-child(6) { left: 20%; top: 45%; animation-delay: 5s; }
+        .symbol:nth-child(7) { left: 75%; top: 50%; animation-delay: 2.5s; }
+        .symbol:nth-child(8) { left: 15%; top: 90%; animation-delay: 4.5s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            25% { transform: translateY(-15px) rotate(10deg) scale(1.1); }
+            50% { transform: translateY(0px) rotate(0deg) scale(1); }
+            75% { transform: translateY(-10px) rotate(-10deg) scale(0.9); }
+        }
+        
+        .content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: #FFD700;
+            font-size: 2.2em;
+            margin: 10px 0;
+            line-height: 1.2;
+            text-shadow: 
+                3px 3px 0px #FF1493, 
+                6px 6px 0px #4169E1,
+                2px 2px 15px rgba(255,215,0,0.8);
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-family: 'Pacifico', cursive;
+            color: #FF69B4;
+            font-size: 1.6em;
+            margin: 10px 0;
+            text-shadow: 2px 2px 0px #FFD700, 2px 2px 10px rgba(255,105,180,0.8);
+        }
+        
+        .big-number {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3em;
+            color: #FFD700;
+            margin: 15px 0;
+            text-shadow: 
+                4px 4px 0px #FF1493, 
+                8px 8px 0px #4169E1,
+                3px 3px 20px rgba(255,215,0,0.9);
+            animation: pulse 2.5s ease-in-out infinite;
+        }
+        
+        @keyframes pulse { 
+            0%, 100% { transform: scale(1); } 
+            50% { transform: scale(1.08); } 
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #4169E1;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 20px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2em;
+            box-shadow: 0 5px 15px rgba(255,20,147,0.5);
+            border: 3px solid #FF1493;
+            line-height: 1.6;
+        }
+        
+        .theme-box {
+            background: linear-gradient(135deg, #FF1493 0%, #FF69B4 100%);
+            color: #FFD700;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 20px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.3em;
+            box-shadow: 0 5px 15px rgba(65,105,225,0.5);
+            line-height: 1.7;
+            border: 3px solid #FFD700;
+        }
+        
+        .fun-text {
+            background: linear-gradient(135deg, #00CED1 0%, #20B2AA 100%);
+            color: white;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.1em;
+            border-radius: 18px;
+            line-height: 1.6;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 3px solid rgba(255,255,255,0.4);
+        }
+        
+        .contact-box {
+            background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);
+            color: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 20px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 3px solid #FFD700;
+        }
+        
+        .phone {
+            font-size: 1.4em;
+            color: #FFD700;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            margin-top: 10px;
+            font-family: 'Fredoka One', cursive;
+        }
+        
+        .emoji-row {
+            font-size: 2em;
+            margin: 12px 0;
+            animation: bounce 3s ease-in-out infinite;
+            filter: drop-shadow(2px 2px 5px rgba(0,0,0,0.3));
+        }
+        
+        @keyframes bounce { 
+            0%, 100% { transform: translateY(0) rotate(0deg); } 
+            25% { transform: translateY(-8px) rotate(5deg); }
+            50% { transform: translateY(0) rotate(0deg); } 
+            75% { transform: translateY(-8px) rotate(-5deg); }
+        }
+        
+        /* Optimisation mobile */
+        @media (max-width: 400px) {
+            h1 { font-size: 1.8em; }
+            .subtitle { font-size: 1.4em; }
+            .big-number { font-size: 2.5em; }
+            .info-box, .theme-box, .contact-box { font-size: 1.1em; padding: 15px; }
+            .fun-text { font-size: 1em; padding: 12px; }
+            .emoji-row { font-size: 1.8em; }
+            .symbol { font-size: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="invitation">
+        <div class="flower-bg"></div>
+        <div class="floating-symbols">
+            <div class="symbol">🌼</div>
+            <div class="symbol">☮</div>
+            <div class="symbol">🌸</div>
+            <div class="symbol">✌</div>
+            <div class="symbol">🌻</div>
+            <div class="symbol">🌺</div>
+            <div class="symbol">☮</div>
+            <div class="symbol">🌼</div>
+        </div>
+        <div class="content">
+            <div class="emoji-row">☮️ 🌼 ☮️</div>
+            <h1>JÉRÉMY & KAREN</h1>
+            <div class="subtitle">fêtent leurs</div>
+            <div class="big-number">40 ANS!</div>
+            <div class="emoji-row">🌸 🌺 🌻 🌸</div>
+            
+            <div class="info-box">
+                Rendez-vous à la maison le<br>
+                <strong>SAMEDI 16 MAI</strong><br>
+                à partir de 18h
+            </div>
+            
+            <div class="theme-box">
+                THÈME & DRESS CODE :<br>
+                <strong>WOODSTOCK<br>HIPPIE CHIC</strong><br>
+                ☮️ Fleurs • Lunettes rondes<br>Franges • Peace & Love ☮️
+            </div>
+            
+            <div class="fun-text">
+                Préparez-vous pour une soirée peace & love avec musique, rires, dancefloor et vibes 70's ! 
+            </div>
+            
+            <div class="fun-text" style="background: linear-gradient(135deg, #9B30FF 0%, #7B2CBF 100%);">
+                🎵 Musique • Ambiance • Bar • Love 🎵
+            </div>
+            
+            <div class="contact-box">
+                Merci de confirmer<br>votre présence et<br>combien vous serez
+                <div class="phone">☎ 06 84 28 30 95</div>
+            </div>
+            
+            <div class="emoji-row">☮️ ✌️ 🌈 ✌️ ☮️</div>
+        </div>
+    </div>
+
+    <audio id="backgroundMusic" autoplay loop>
+        <source src="https://www.dropbox.com/scl/fi/dgg2qasjd4hb1ytczek47/Billy-Joe-Royal-Hush-1967.mp3?rlkey=7gwct7yn0y9nq9id0y9e2j3if&st=l0u8zca9&raw=1" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById('backgroundMusic');
+        audio.volume = 0.4;
+
+        window.addEventListener('load', () => {
+            audio.play().catch(() => {
+                console.log('Lecture automatique bloquée – en attente de clic.');
+            });
+        });
+
+        function tryPlay() {
+            audio.play().then(() => {
+                document.removeEventListener('click', tryPlay);
+                document.removeEventListener('touchstart', tryPlay);
+            }).catch(() => {});
+        }
+        document.addEventListener('click', tryPlay);
+        document.addEventListener('touchstart', tryPlay);
+    </script>
+</body>
+</html>
